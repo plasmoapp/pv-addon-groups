@@ -5,6 +5,8 @@
     <span> | </span>
     <a href="https://modrinth.com/plugin/pv-addon-groups">Modrinth</a>
     <span> | </span>
+    <a href="https://www.curseforge.com/minecraft/mc-mods/pv-addon-groups">CurseForge</a>
+    <span> | </span>
     <a href="https://github.com/plasmoapp/pv-addon-groups/">GitHub</a>
     <span> | </span>
     <a href="https://discord.com/invite/uueEqzwCJJ">Discord</a>
