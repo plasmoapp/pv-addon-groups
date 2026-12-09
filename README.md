@@ -117,26 +117,35 @@ On the proxy, `<players>` is a comma-separated list of names.
 | Permission                       | Description                                                         | Default |
 |----------------------------------|---------------------------------------------------------------------|---------|
 | `pv.activation.groups`           | Use groups activation                                               | True    |
+| `pv.addon.groups.command`        | Use `/groups`, required for every subcommand                        | True    |
 | `pv.addon.groups.browse`         | Use `/groups browse`                                                | True    |
 | `pv.addon.groups.browse.all`     | Groups are visible even if player doesn't have a permission to join | OP      |
 | `pv.addon.groups.create`         | Use `/groups create`                                                | True    |
+| `pv.addon.groups.invite`         | Use `/groups invite`, together with `.owner` or `.member`           | True    |
 | `pv.addon.groups.invite.member`  | Use `/groups invite` if member                                      | True    |
 | `pv.addon.groups.invite.owner`   | Use `/groups invite` if owner                                       | True    |
 | `pv.addon.groups.join`           | Use `/groups join`                                                  | True    |
 | `pv.addon.groups.join.all`       | Use `/groups join` and bypass password and permission check         | OP      |
+| `pv.addon.groups.info`           | Use `/groups info`, together with `.owner` or `.member`             | True    |
 | `pv.addon.groups.info.member`    | Use `/groups info` if member                                        | True    |
 | `pv.addon.groups.info.owner`     | Use `/groups info` if owner                                         | True    |
 | `pv.addon.groups.leave`          | Use `/groups leave`                                                 | True    |
+| `pv.addon.groups.set`            | Use `/groups set`, together with `.owner` or `.all`                 | True    |
 | `pv.addon.groups.set.owner`      | Use `/groups set` if owner                                          | True    |
 | `pv.addon.groups.set.all`        | Use `/groups set` in any group                                      | OP      |
+| `pv.addon.groups.unset`          | Use `/groups unset`, together with `.owner` or `.all`               | True    |
 | `pv.addon.groups.unset.owner`    | Use `/groups unset` if owner                                        | True    |
 | `pv.addon.groups.unset.all`      | Use `/groups unset` in any group                                    | OP      |
+| `pv.addon.groups.delete`         | Use `/groups delete`, together with `.owner` or `.all`              | True    |
 | `pv.addon.groups.delete.owner`   | Use `/groups delete` if owner                                       | True    |
 | `pv.addon.groups.delete.all`     | Use `/groups delete` in any group                                   | OP      |
+| `pv.addon.groups.transfer`       | Use `/groups transfer`, together with `.owner` or `.all`            | True    |
 | `pv.addon.groups.transfer.owner` | Use `/groups transfer` if owner                                     | True    |
 | `pv.addon.groups.transfer.all`   | Use `/groups transfer` in any group                                 | OP      |
+| `pv.addon.groups.kick`           | Use `/groups kick`, together with `.owner` or `.all`                | True    |
 | `pv.addon.groups.kick.owner`     | Use `/groups kick` if owner                                         | True    |
 | `pv.addon.groups.kick.all`       | Use `/groups kick` in any group                                     | OP      |
+| `pv.addon.groups.ban`            | Use `/groups ban/unban`, together with `.owner` or `.all`           | True    |
 | `pv.addon.groups.ban.owner`      | Use `/groups ban/unban` if owner                                    | True    |
 | `pv.addon.groups.ban.all`        | Use `/groups ban/unban` in any group                                | OP      |
 

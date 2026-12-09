@@ -26,10 +26,13 @@ fun McCommandSource.hasTierPermission(
     permission: String,
     isOwner: Boolean,
     othersTier: String = "all",
-): Boolean =
-    hasAddonPermission("$permission.$othersTier") ||
+): Boolean {
+    if (!hasAddonPermission(permission)) return false
+
+    return hasAddonPermission("$permission.$othersTier") ||
         hasAddonPermission("$permission.*") ||
         (isOwner && hasAddonPermission("$permission.owner"))
+}
 
 fun McCommandSource.hasFlagPermission(flag: String): Boolean =
     this.hasPermission("pv.addon.groups.*") || this.hasPermission("pv.addon.groups.flag.$flag")

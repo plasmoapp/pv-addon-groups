@@ -11,13 +11,13 @@ import su.plo.voice.groups.api.result.BanResult
 import su.plo.voice.groups.api.result.KickResult
 import su.plo.voice.groups.api.result.TransferResult
 import su.plo.voice.groups.command.GroupsCommands
-import su.plo.voice.groups.command.tierPermissions
+import su.plo.voice.groups.command.addonPermission
 import su.plo.voice.groups.util.extend.playerNotFoundError
 import su.plo.voice.groups.util.extend.sendTranslatable
 
 fun GroupsCommands.deleteCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("delete") {
-        requires(tierPermissions("delete"))
+        requires(addonPermission("delete"))
 
         executes {
             val (_, group) = requireGroup("delete") ?: return@executes
@@ -28,7 +28,7 @@ fun GroupsCommands.deleteCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.transferCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("transfer") {
-        requires(tierPermissions("transfer"))
+        requires(addonPermission("transfer"))
 
         val newOwnerArgument by targets.profile(
             this,
@@ -57,7 +57,7 @@ fun GroupsCommands.transferCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.kickCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("kick") {
-        requires(tierPermissions("kick"))
+        requires(addonPermission("kick"))
 
         val targetsArgument by targets.profiles(
             this,
@@ -87,7 +87,7 @@ fun GroupsCommands.kickCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.banCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("ban") {
-        requires(tierPermissions("ban"))
+        requires(addonPermission("ban"))
 
         val targetsArgument by targets.profiles(
             this,
@@ -125,7 +125,7 @@ fun GroupsCommands.banCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.unbanCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("unban") {
-        requires(tierPermissions("ban"))
+        requires(addonPermission("ban"))
 
         val playerName by argument("player", StringArgumentType.word()) {
             suggests { context ->

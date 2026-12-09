@@ -16,9 +16,8 @@ import su.plo.voice.groups.api.result.InviteResult
 import su.plo.voice.groups.api.result.JoinResult
 import su.plo.voice.groups.api.result.LeaveResult
 import su.plo.voice.groups.command.GroupsCommands
-import su.plo.voice.groups.command.anyPermission
+import su.plo.voice.groups.command.addonPermission
 import su.plo.voice.groups.command.sender
-import su.plo.voice.groups.command.tierPermissions
 import su.plo.voice.groups.group.GroupImpl
 import su.plo.voice.groups.util.extend.groupNotFoundError
 import su.plo.voice.groups.util.extend.hasAddonPermission
@@ -29,7 +28,7 @@ import su.plo.voice.groups.util.extend.sendTranslatable
 
 fun GroupsCommands.joinCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("join") {
-        requires(anyPermission("join"))
+        requires(addonPermission("join"))
 
         val groupId by argument("group", StringArgumentType.word()) {
             suggests { context ->
@@ -103,7 +102,7 @@ fun GroupsCommands.joinCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.leaveCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("leave") {
-        requires(anyPermission("leave"))
+        requires(addonPermission("leave"))
 
         executes {
             val player = requireExecutor() ?: return@executes
@@ -127,7 +126,7 @@ fun GroupsCommands.leaveCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.inviteCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("invite") {
-        requires(tierPermissions("invite", othersTier = "member"))
+        requires(addonPermission("invite"))
 
         val targetsArgument by targets.players(this, "players") { source ->
             val (player, group) = senderGroup(source) ?: return@players emptyList()

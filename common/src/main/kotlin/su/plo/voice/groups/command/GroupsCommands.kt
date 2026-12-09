@@ -43,7 +43,7 @@ class GroupsCommands(
 
     fun build(): LiteralCommandNode<McBrigadierSource> =
         literalCommand("groups") {
-            requires(anyPermission(*GroupsPermissions.commandPermissions.toTypedArray()))
+            requires(addonPermission("command"))
 
             executes { browse(source, 1) }
 

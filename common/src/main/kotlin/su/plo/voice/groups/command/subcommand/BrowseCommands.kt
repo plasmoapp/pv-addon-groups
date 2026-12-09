@@ -8,9 +8,8 @@ import su.plo.slib.api.chat.style.McTextClickEvent
 import su.plo.slib.api.chat.style.McTextHoverEvent
 import su.plo.slib.api.command.brigadier.McBrigadierSource
 import su.plo.voice.groups.command.GroupsCommands
-import su.plo.voice.groups.command.anyPermission
+import su.plo.voice.groups.command.addonPermission
 import su.plo.voice.groups.command.sender
-import su.plo.voice.groups.command.tierPermissions
 import su.plo.voice.groups.util.extend.asTextComponents
 import su.plo.voice.groups.util.extend.checkAddonPermissionAndPrintError
 import su.plo.voice.groups.util.extend.hasAddonPermission
@@ -22,7 +21,7 @@ private const val PER_PAGE = 3
 
 fun GroupsCommands.browseCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("browse") {
-        requires(anyPermission("browse"))
+        requires(addonPermission("browse"))
 
         val page by argumentOr("page", IntegerArgumentType.integer(1), 1)
 
@@ -68,7 +67,7 @@ fun GroupsCommands.browse(
 
 fun GroupsCommands.infoCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("info") {
-        requires(tierPermissions("info", othersTier = "member"))
+        requires(addonPermission("info"))
 
         executes {
             val (_, group) = requireGroup("info", othersTier = "member") ?: return@executes

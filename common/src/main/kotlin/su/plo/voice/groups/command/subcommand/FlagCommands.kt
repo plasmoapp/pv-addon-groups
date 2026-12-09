@@ -10,19 +10,17 @@ import su.plo.voice.groups.api.result.SetPasswordResult
 import su.plo.voice.groups.api.result.SetPermissionsResult
 import su.plo.voice.groups.api.result.SetPersistentResult
 import su.plo.voice.groups.command.GroupsCommands
-import su.plo.voice.groups.command.flagPermission
-import su.plo.voice.groups.command.sender
-import su.plo.voice.groups.command.tierPermissions
+import su.plo.voice.groups.command.addonPermission
 import su.plo.voice.groups.util.extend.sendTranslatable
 
 private const val IDENTICAL_VALUE = "pv.addon.groups.command.set.error.identical_value"
 
 fun GroupsCommands.setCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("set") {
-        requires(tierPermissions("set"))
+        requires(addonPermission("set"))
 
         literalCommand("name") {
-            requires(flagPermission("name"))
+            requires(addonPermission("flag.name"))
 
             val name by argument("name", StringArgumentType.greedyString())
 
@@ -44,7 +42,7 @@ fun GroupsCommands.setCommand(): DslCommandBuilder<McBrigadierSource> =
         }
 
         literalCommand("password") {
-            requires(flagPermission("password"))
+            requires(addonPermission("flag.password"))
 
             val password by argument("password", StringArgumentType.greedyString())
 
@@ -62,7 +60,7 @@ fun GroupsCommands.setCommand(): DslCommandBuilder<McBrigadierSource> =
         }
 
         literalCommand("permissions") {
-            requires(flagPermission("permissions"))
+            requires(addonPermission("flag.permissions"))
 
             val permissions by argument("permissions", StringArgumentType.greedyString())
 
@@ -81,7 +79,7 @@ fun GroupsCommands.setCommand(): DslCommandBuilder<McBrigadierSource> =
         }
 
         literalCommand("persistent") {
-            requires(flagPermission("persistent"))
+            requires(addonPermission("flag.persistent"))
 
             val persistent by argument("persistent", BoolArgumentType.bool())
 
@@ -101,10 +99,10 @@ fun GroupsCommands.setCommand(): DslCommandBuilder<McBrigadierSource> =
 
 fun GroupsCommands.unsetCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("unset") {
-        requires(tierPermissions("unset"))
+        requires(addonPermission("unset"))
 
         literalCommand("password") {
-            requires(flagPermission("password"))
+            requires(addonPermission("flag.password"))
 
             executes {
                 val (_, group) = requireGroup("unset") ?: return@executes
@@ -120,7 +118,7 @@ fun GroupsCommands.unsetCommand(): DslCommandBuilder<McBrigadierSource> =
         }
 
         literalCommand("permissions") {
-            requires(flagPermission("permissions"))
+            requires(addonPermission("flag.permissions"))
 
             executes {
                 val (_, group) = requireGroup("unset") ?: return@executes

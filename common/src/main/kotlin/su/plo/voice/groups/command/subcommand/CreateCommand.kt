@@ -10,7 +10,7 @@ import su.plo.slib.api.command.brigadier.McBrigadierSource
 import su.plo.voice.groups.api.result.CreateResult
 import su.plo.voice.groups.command.GroupsCommands
 import su.plo.voice.groups.command.GroupsPermissions
-import su.plo.voice.groups.command.anyPermission
+import su.plo.voice.groups.command.addonPermission
 import su.plo.voice.groups.command.sender
 import su.plo.voice.groups.util.extend.asTextComponents
 import su.plo.voice.groups.util.extend.checkNotNullAndNoFlagPermission
@@ -22,7 +22,7 @@ import su.plo.voice.groups.util.extend.sendFeedback
 
 fun GroupsCommands.createCommand(): DslCommandBuilder<McBrigadierSource> =
     literalCommandBuilder("create") {
-        requires(anyPermission("create"))
+        requires(addonPermission("create"))
 
         val rawFlags by argumentOr("flags", StringArgumentType.greedyString(), "") {
             suggests { context, builder -> suggestFlags(context.source.source, builder).buildFuture() }
