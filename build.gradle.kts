@@ -3,6 +3,7 @@ plugins {
     kotlin("plugin.serialization") version libs.versions.kotlin.get()
     alias(libs.plugins.plasmovoice) apply false
     alias(libs.plugins.modstitch) apply false
+    alias(libs.plugins.loom) apply false
     alias(libs.plugins.ktlint)
 }
 

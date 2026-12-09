@@ -15,6 +15,7 @@ buildconfig = "6.0.9"
 publish = "0.35.0"
 runpaper = "3.0.2"
 modstitch = "0.8.5"
+loom = "1.19.7"
 
 [libraries]
 config = { module = "su.plo.config:config", version.ref = "config" }
@@ -36,3 +37,4 @@ buildconfig = { id = "com.github.gmazzo.buildconfig", version.ref = "buildconfig
 publish = { id = "com.vanniktech.maven.publish", version.ref = "publish" }
 runpaper = { id = "xyz.jpenilla.run-paper", version.ref = "runpaper" }
 modstitch = { id = "dev.isxander.modstitch.base", version.ref = "modstitch" }
+loom = { id = "fabric-loom", version.ref = "loom" }
